@@ -90,7 +90,14 @@ class UserController extends Controller
         $user->name = $request->name;
         $user->email = $request->email;
         $user->phone = $request->phone;
+        $pass = generateStrongPassword(6);
+        $user->password = bcrypt($pass);
         $user->save();
+        
+        Mail::html('Ini adalah password terbaru Anda <strong>' . $pass . '</strong>.  Silakan untuk mengubah password tersebut setelah Anda login.', function ($message) use ($request) {
+            $message->to($request->email)
+                ->subject('Password baru');
+        });
 
         return redirect()->route('user.index')->with('message', 'Data berhasil diubah');
     }

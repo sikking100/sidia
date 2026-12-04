@@ -77,7 +77,7 @@ class GuestController extends Controller
 
     public function formAction(StoreApplicationRequest $request)
     {
-        dd($request->all());
+        // dd($request->all());
         // dd(config('custom.email_dukcapil'));
         // dd($request->email);
         $request->validate([
@@ -95,7 +95,7 @@ class GuestController extends Controller
         //     'Permohonan telah diregister',
         //     'Permohonan ' . $applicant->category . ' dengan nomor Tiket : ' . $applicant->ticket  . '  telah diregister. Mohon cek email dan website secara berkala untuk mengetahui status permohonan.'
         // );
-        Mail::to($request->email)->send(new RegisterMail($applicant, false));
+        // Mail::to($request->email)->send(new RegisterMail($applicant, false));
 
 
         // email ke dukcapil
@@ -104,10 +104,11 @@ class GuestController extends Controller
         //     'Permohonan Baru',
         //     'Ada permohonan ' . $request->cateogry . ' dengan NIK : ' . $request->id_card_number . '. Mohon untuk segera ditindaklanjuti.'
         // );
-        Mail::to(config('custom.email_dukcapil'))->send(new RegisterMail($applicant, true));
+        // Mail::to(config('custom.email_dukcapil'))->send(new RegisterMail($applicant, true));
 
 
         if ($request->filessss != null) {
+            dd($request->filessss);
             foreach ($request->filessss as $key => $file) {
                 // hapus terlebih dahulu gambarnya
                 Log::info('perulangan ke = ' . $key);
@@ -146,38 +147,38 @@ class GuestController extends Controller
 
 
         // // input data ke website DIA SAJA
-        $currentTimestamp = strtotime("now");
-        $key = config('services.external_api.symmetric');
-        $payload = [
-            "iss" => "lumen-jwt",
-            "iat" => $currentTimestamp
-        ];
+        // $currentTimestamp = strtotime("now");
+        // $key = config('services.external_api.symmetric');
+        // $payload = [
+        //     "iss" => "lumen-jwt",
+        //     "iat" => $currentTimestamp
+        // ];
 
-        $token = JWT::encode($payload, $key, 'HS256');
-        $data = [
-            "nama_aplikasi" => "sidia",
-            "nama_layanan" => $applicant->cat->name_citigov,
-            "id_layanan" => $applicant->cat->id_citigov,
-            "nomor_tiket" => $applicant->ticket,
-            "status" => 1,
-            "nama_pemohon" => $applicant->name,
-            "nik_pemohon" => $applicant->id_card_number,
-            "email_pemohon" => $applicant->email,
-            "telepon_pemohon" => $applicant->phone,
-            "nip_petugas" => "198709032020122002",
-            "nama_petugas" => "FATMAWATI",
-            "bidang_petugas" => "PENDAFTARAN PENDUDUK",
-            "jabatan_petugas" => "PENGAWAS KEPENDUDUKAN",
-        ];
-        $ext_url = config('services.external_api.url');
-        Log::info($data);
+        // $token = JWT::encode($payload, $key, 'HS256');
+        // $data = [
+        //     "nama_aplikasi" => "sidia",
+        //     "nama_layanan" => $applicant->cat->name_citigov,
+        //     "id_layanan" => $applicant->cat->id_citigov,
+        //     "nomor_tiket" => $applicant->ticket,
+        //     "status" => 1,
+        //     "nama_pemohon" => $applicant->name,
+        //     "nik_pemohon" => $applicant->id_card_number,
+        //     "email_pemohon" => $applicant->email,
+        //     "telepon_pemohon" => $applicant->phone,
+        //     "nip_petugas" => "198709032020122002",
+        //     "nama_petugas" => "FATMAWATI",
+        //     "bidang_petugas" => "PENDAFTARAN PENDUDUK",
+        //     "jabatan_petugas" => "PENGAWAS KEPENDUDUKAN",
+        // ];
+        // $ext_url = config('services.external_api.url');
+        // Log::info($data);
 
 
-        $result = Http::withHeaders([
-            'token' => $token,
-            'symmetric' => $key,
-        ])->post($ext_url . "application/ticket/insert", $data);
-        Log::info($result);
+        // $result = Http::withHeaders([
+        //     'token' => $token,
+        //     'symmetric' => $key,
+        // ])->post($ext_url . "application/ticket/insert", $data);
+        // Log::info($result);
 
         // dd(gettype($syarat));
         session()->flash('message', 'Berhasil mengajukan permohonan dengan Ticket : ' . $applicant->ticket . 'Cek data pengajuan secara berkala');

@@ -304,6 +304,7 @@ export default function GuestCreate({ category, menu, application, districts }: 
                                         <option value={'Buddha'}>Buddha</option>
                                         <option value={'Hindu'}>Hindu</option>
                                         <option value={'Konghucu'}>Konghucu</option>
+                                        <option value={'Kepercayaan Kepada Tuhan Yang Maha Esa'}>Kepercayaan Kepada Tuhan Yang Maha Esa</option>
                                     </Form.Control>
                                     <Form.Control.Feedback type="invalid">
                                         {errors.religion}

@@ -199,6 +199,7 @@ export default function PermohonanDetail({ application, flash }: Props) {
     };
     const cekTiket = application.ticket?.at(0) === 'S' || application.ticket?.at(0) === 'J'
     console.log(cekTiket);
+    console.log(application)
 
     return (
         <Admin>
@@ -220,14 +221,14 @@ export default function PermohonanDetail({ application, flash }: Props) {
                             Download
                         </Button>
                         {
-                            (selectedFile?.status != 1) &&
+                            (application.status !== 'COMPLETED' && application.status !== 'COMPLETED_FILE' && selectedFile?.status != 1) &&
                             <Button className={"btn btn-sm btn-outline-warning mr-2"} onClick={onRevisingBerkas}>
                                 <BiRevision className='mr-1 h-4 w-4' />
                                 Revisi
                             </Button>
                         }
                         {
-                            selectedFile?.status == 0 &&
+                            (application.status !== 'COMPLETED' && application.status !== 'COMPLETED_FILE' && selectedFile?.status == 0) &&
                             <Button className={"btn btn-sm btn-outline-success"} onClick={onVerifiedBerkas}>
                                 <GoVerified className='mr-1 h-4 w-4' />
                                 Verifikasi
@@ -833,7 +834,7 @@ export default function PermohonanDetail({ application, flash }: Props) {
                                                         const formData = new FormData()
                                                         if (file !== null) {
                                                             formData.append('file', file)
-                                                            // formData.append('filename', content)
+                                                            formData.append('filename', content)
                                                         }
                                                         if (application.hamlet !== null && application.hamlet !== undefined && application.hamlet !== '') {
                                                             formData.append('hamlet', application.hamlet)
