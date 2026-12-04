@@ -323,6 +323,13 @@ const MenuAdmin = ({ url }: { url: string }) => {
                     <i className="icon-docs"></i> <span>Daftar Permohonan</span>
                 </a>
             </li>
+            <li className={url.toLowerCase().includes('/hapus-pemohon') ? 'active' : ''}>
+                <a
+                    href={route('application.delete-year.index')}
+                >
+                    <i className="icon-trash"></i> <span>Hapus Data Pemohon</span>
+                </a>
+            </li>
             <li className={url.toLowerCase().includes('/user') ? 'active' : ''} id="dashboradContainer">
                 <a
                     href={route('user.index')}

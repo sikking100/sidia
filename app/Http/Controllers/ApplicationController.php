@@ -394,6 +394,59 @@ class ApplicationController extends Controller
         return response()->json(200);
     }
 
+    public function deleteByYearPage()
+    {
+        $driver = DB::connection()->getDriverName();
+        $yearExpression = $driver === 'sqlite'
+            ? "CAST(strftime('%Y', created_at) AS INTEGER)"
+            : 'YEAR(created_at)';
+
+        $years = Application::selectRaw("{$yearExpression} as year, COUNT(*) as total")
+            ->whereNotNull('created_at')
+            ->groupBy('year')
+            ->orderBy('year', 'desc')
+            ->get()
+            ->map(fn ($item) => [
+                'year' => (int) $item->year,
+                'total' => (int) $item->total,
+            ])
+            ->values();
+
+        return Inertia::render('admin/permohonan/hapus-tahun', [
+            'years' => $years,
+        ]);
+    }
+
+    public function destroyByYear(Request $request)
+    {
+        $validated = $request->validate([
+            'tahun' => ['required', 'integer', 'min:1900', 'max:2100'],
+        ], [
+            'tahun.required' => 'Tahun wajib dipilih.',
+            'tahun.integer' => 'Format tahun tidak valid.',
+        ]);
+
+        $year = (int) $validated['tahun'];
+        $deletedCount = 0;
+
+        Application::with(['filess', 'supports'])
+            ->whereYear('created_at', $year)
+            ->chunkById(100, function ($applications) use (&$deletedCount) {
+                foreach ($applications as $application) {
+                    $application->delete();
+                    $deletedCount++;
+                }
+            });
+
+        if ($deletedCount === 0) {
+            session()->flash('message', "Tidak ada data pemohon pada tahun {$year}.");
+        } else {
+            session()->flash('message', "Berhasil menghapus {$deletedCount} data pemohon tahun {$year}.");
+        }
+
+        return redirect()->route('application.delete-year.index');
+    }
+
     public function update_status(Request $request, $id)
     {
 

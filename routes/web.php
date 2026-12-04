@@ -78,6 +78,8 @@ Route::middleware(['auth', 'role:desa'])->group(function () {
 
 Route::middleware(['auth', 'role:superadmin'])->group(function () {
     Route::resource('application', ApplicationController::class);
+    Route::get('/hapus-pemohon', [ApplicationController::class, 'deleteByYearPage'])->name('application.delete-year.index');
+    Route::delete('/hapus-pemohon', [ApplicationController::class, 'destroyByYear'])->name('application.delete-year.destroy');
     Route::get('/paging', [ApplicationController::class, 'paging']);
     Route::get('/years', [ApplicationController::class, 'get_years']);
     Route::resource('requirements', RequirementController::class);
